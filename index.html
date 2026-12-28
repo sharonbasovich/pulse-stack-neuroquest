@@ -6,7 +6,8 @@
 button{font:600 1rem/1 Archivo,system-ui,sans-serif;color:var(--ink);background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--ice);outline-offset:4px}a{color:var(--ink);text-underline-offset:4px}
 .stage{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;isolation:isolate}
-#neuron,#still{position:absolute;inset:0;width:100%;height:100%;display:block}#neuron{cursor:grab;touch-action:pan-y;z-index:0}.held #neuron{cursor:grabbing}#still{object-fit:cover;object-position:53% 40%;z-index:0;pointer-events:none}#still[hidden],.flat .hint{display:none}
+#neuron,#still,.rest img{position:absolute;inset:0;width:100%;height:100%;display:block}#neuron{cursor:grab;touch-action:pan-y;z-index:0}.held #neuron{cursor:grabbing}#still,.rest img{object-fit:cover;object-position:53% 40%;z-index:0;pointer-events:none}#still[hidden],.flat .hint{display:none}
+#neuron,.readout{opacity:0;transition:opacity .35s}.hint{visibility:hidden}.ready #neuron,.ready .readout,.flat .readout{opacity:1}.ready .hint{visibility:visible}.ready .rest{visibility:hidden;transition:visibility 0s .5s}
 .shade{position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(transparent,rgba(3,4,6,.8) 72%,var(--bg));pointer-events:none;z-index:1}
 .name,.how{position:absolute;top:26px;z-index:2;font-weight:650;font-size:1.06rem;letter-spacing:-.01em}.name{left:clamp(18px,3.2vw,48px)}.how{right:clamp(18px,3.2vw,48px);font-weight:500;text-decoration-color:#56617a;padding:10px 0;margin-top:-10px}
 .readout,.hint{position:absolute;left:0;top:0;z-index:2;pointer-events:none;white-space:nowrap;will-change:transform}
@@ -30,11 +31,13 @@ svg{overflow:visible}#trace{display:block;width:100%;height:auto;font-family:Arc
 .small{color:var(--soft);font-size:.95rem;margin-top:12px;max-width:62em}.notes{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:clamp(56px,8vw,100px)}.notes h2{font-size:1.55rem}.eq{margin-top:16px;color:#ffc894;font-weight:600;overflow-wrap:anywhere}
 details{margin-top:20px}summary{cursor:pointer;font-weight:650;padding:8px 0}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:340px;font-variant-numeric:tabular-nums}th,td{text-align:left;border-bottom:1px solid var(--line);padding:7px}caption{text-align:left;color:var(--soft);padding:8px 0}footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--line);color:#8a95a8;font-size:.86rem}
 @media(max-width:820px),(max-aspect-ratio:19/20){.deck{display:block}.play{justify-items:stretch;margin-top:18px;grid-template-columns:auto 1fr;gap:6px 0;align-items:center}.switch{grid-column:1/-1}.switch button{flex:1;width:auto;height:74px;gap:11px}.inhibit{padding:0 12px 0 8px}.quiet{text-align:right;font-size:.8rem;padding:0}.say h1{font-size:clamp(1.9rem,8.4vw,3.6rem)}.say p{margin-top:8px}.shade{height:60%}}
+@media(max-aspect-ratio:19/20){.rest img{object-position:52% 40%}}
 @media(max-width:700px){.row{grid-template-columns:78px minmax(0,1fr) auto;gap:4px 14px}.row .detail{grid-column:2/-1}.notes{grid-template-columns:1fr;gap:44px}.under{align-items:flex-start;flex-direction:column}.graph-wrap{overflow-x:auto;overflow-y:hidden}.graph-wrap #trace{min-width:660px}.graph-scroll-note{display:block;color:var(--soft);font-size:.86rem;margin:0 0 8px}}
 @media(max-height:640px) and (min-width:821px){.switch button{height:66px;gap:9px}.readout b{font-size:3rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.hint{display:none!important}}
 </style></head><body>
 <header id="stage" class="stage">
+<picture class="rest"><source media="(max-aspect-ratio:19/20)" srcset="stills/rest-tall.webp"><source media="(prefers-reduced-motion:reduce)" srcset="stills/together.jpg"><img src="stills/rest.webp" alt="" fetchpriority="high"></picture>
 <canvas id="neuron" role="img" aria-label="A 3D neuron. Three pulses travel along a fibre into the cell body, which fills with light as they arrive. The buttons below control it."></canvas><img id="still" alt="" hidden>
 <div class="shade" aria-hidden="true"></div>
 <p class="name">Pulse Stack</p><a class="how" href="#how">How it works</a>

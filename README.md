@@ -35,9 +35,9 @@ python verify.py index.html
 The verifier checks the exact source hash before evaluating the app’s model. It compares all 72 rows across four conditions against an independently computed recurrence, promotes no rounded value into a decision, and checks the spike at tick 4 and refractory hold at ticks 5–6. No Python packages are required. The selected source passed these checks; run the page separately to verify rendering and interaction.
 
 ## Source integrity and layout
-- `index.html` — the page and the model, 21,627 bytes. SHA-256: `0c1a29e5300516372a77207f66b1e88b4ce57b45f0b4d0fec22da9a7ec430de3`.
+- `index.html` — the page and the model, 22,176 bytes. SHA-256: `e4a68818fd02c3497869d59eab7a528f9374e60a99a8413e4a143dac45b38323`.
 - `scene.js` — the 3D neuron. It draws the rows returned by `simulate()` in `index.html`.
-- `stills/` — pictures of the four cases, used only when WebGL is unavailable.
+- `stills/` — pictures of the 3D scene. `rest.webp` and `rest-tall.webp` are its first frame, shown for about a second while the live scene gets ready. The other four are the four cases, used when WebGL is unavailable (and `together.jpg` while loading with reduced motion on).
 - `vendor/` — three.js 0.188.0 (MIT) bundled with its bloom passes into one file, and the Archivo typeface (SIL Open Font License), each with its licence.
 - `verify.py` — deterministic source-model verifier, extracted from the already verified illustrated-explainer model check.
 - `README.md` — this guide.
