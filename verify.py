@@ -2,12 +2,12 @@
 """Verify all four exact Pulse Stack model cases against the independent oracle."""
 import hashlib, json, math, pathlib, subprocess, sys
 
-PIN="a110334b715e5d138a4384503b96a906481daeb55f734105d73fb45c246641a0"
+PIN="e4a68818fd02c3497869d59eab7a528f9374e60a99a8413e4a143dac45b38323"
 def sha(v): return hashlib.sha256(v).hexdigest()
 NODE=r"""const fs=require('fs'),vm=require('vm');const h=fs.readFileSync(process.argv[1],'utf8'),m=h.match(/<script[^>]*>([\s\S]*?)<\/script>/);if(!m)throw Error('missing script');const c=vm.createContext({});vm.runInContext(m[1]+'\nthis.output=[simulate(1,false),simulate(6,false),simulate(1,true),simulate(6,true)];',c);console.log(JSON.stringify(c.output));"""
 def models(path):
     raw=path.read_bytes()
-    assert len(raw)==17263 and sha(raw)==PIN, "selected source differs"
+    assert len(raw)==22176 and sha(raw)==PIN, "selected source differs"
     cases=json.loads(subprocess.check_output(["node","-e",NODE,str(path)],text=True))
     peaks=[1.0512,.5431153378564799,.8762,.51370308785648]
     for k,c in enumerate(cases):
