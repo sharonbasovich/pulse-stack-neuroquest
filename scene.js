@@ -123,10 +123,13 @@ vec3 cold(float h){return vec3(.05,.36,1.)*h*1.6+vec3(.4,.8,1.)*h*h*1.6;}
 `;
 // where each part glows. All parts share one shader and pick their line by uPart, so there is one to compile and not seven
 const PLAIN=0,DEND=1,SOMA=2,AXON=3,WIRE=4,ICE=5;
+// Two guards against one-frame white flashes. On the cell's outline the graphics card can work out vS from outside the triangle,
+// far below 0, where exp(-vS) explodes: hence max(). Rounding can push ndv past 1, and pow() of a negative is invalid: hence min().
 const GLOW=`
- if(uPart==${DEND}){float back=exp(-pow(vS-uTs*8.,2.)*.8)*exp(-uTs*1.5),glow=exp(-vS*.8)*exp(-uTs*2.4);
-  h=(back*1.0+glow*.8+uLevel*uLevel*exp(-vS*1.5)*.7)*(.22+1.35*n1.x*n1.x)*(.75+.5*ndv);}
- else if(uPart==${SOMA}){float near=exp(-vS*1.3);h=(uLevel*uLevel*.42+exp(-uTs*2.3)*1.05)*near*(.12+1.5*n1.x*n1.x)*(.55+.9*pow(1.-ndv,1.5));c=uCold*fres*1.3;}
+ float along=max(vS,0.);
+ if(uPart==${DEND}){float back=exp(-pow(along-uTs*8.,2.)*.8)*exp(-uTs*1.5),glow=exp(-along*.8)*exp(-uTs*2.4);
+  h=(back*1.0+glow*.8+uLevel*uLevel*exp(-along*1.5)*.7)*(.22+1.35*n1.x*n1.x)*(.75+.5*ndv);}
+ else if(uPart==${SOMA}){float near=exp(-along*1.3);h=(uLevel*uLevel*.42+exp(-uTs*2.3)*1.05)*near*(.12+1.5*n1.x*n1.x)*(.55+.9*pow(1.-ndv,1.5));c=uCold*fres*1.3;}
  else if(uPart==${AXON}){float g=vS-uHead,front=exp(-g*g*2.6)*1.45,tail=g<0.?exp(g*.3)*.6:0.;h=(front+tail)*exp(-max(0.,uTs-.8)*1.7)*(.5+.6*n1.x)*(.65+.5*ndv);}
  else if(uPart==${WIRE}){for(int a=0;a<3;a++){float g=vS-uB[a].x;h+=exp(-abs(g)*5.)*uB[a].y;}h*=.8;}
  else if(uPart==${ICE}){float g=vS-uB[3].x;c=exp(-abs(g)*4.)*uB[3].y;}`;
@@ -138,7 +141,7 @@ function tissue(color,rough,bump,part,rim=.5){
    .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
     vec4 n1=noised(vP*4.5),n2=noised(vP*13.);normal=normalize(normal-mat3(viewMatrix)*(n1.yzw*uBump*.16+n2.yzw*uBump*.07));`)
    .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
-    float ndv=abs(dot(normalize(vViewPosition),normal)),fres=pow(1.-ndv,3.),h=0.,c=0.;${GLOW}
+    float ndv=min(1.,abs(dot(normalize(vViewPosition),normal))),fres=pow(1.-ndv,3.),h=0.,c=0.;${GLOW}
     totalEmissiveRadiance+=vec3(.10,.19,.34)*fres*uRim+hot(h)+cold(c);`);
  };
  m.customProgramCacheKey=()=>'tissue';return m;
