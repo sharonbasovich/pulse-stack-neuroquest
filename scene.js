@@ -280,7 +280,7 @@ function draw(){
  const s=view.dist/13.2;camera.position.set(lift*s,(-6.4-dip)*s,(11.55-kick*.85)*s);camera.up.set(0,1,0);camera.lookAt(kick*Math.sin(ts*70)*.05,kick*Math.cos(ts*83)*.05,0);camera.rotateZ(view.roll);camera.updateMatrixWorld();
 
  // pulses ride the fibre: distance from the cell = ticks until arrival
- const settle=out((clock-t0)/.14),g=mode==='drag'||mode==='idle'?gap:mix(gapFrom,gap,settle),born=mode==='auto'?clamp((clock-t0)/.3):1;
+ const settle=out((clock-t0)/.14),g=mode==='still'?sim.spacing:mode==='drag'||mode==='idle'?gap:mix(gapFrom,gap,settle),born=mode==='auto'?clamp((clock-t0)/.3):1;
  beads.forEach((b,k)=>{
   const due=2+k*g,d=(due-beadTick)*unit,lamp=lamps[k],since=(beadTick-due)*dur,on=d>0&&d<wireLen;b.visible=on;
   if(on){wireCurve.getPointAt(1-d/wireLen,b.position);const breathe=mode==='idle'?1+.1*Math.sin(clock*4-k*.7):1;b.scale.setScalar(breathe*born*(mode==='drag'?1.25:1)*(tall?1.05:1));lamp.position.copy(b.position);lamp.position.z+=.5;lamp.intensity=11*born;U.uB.value[k].set(wireLen-d,born,0)}
